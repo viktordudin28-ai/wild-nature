@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "wild-nature:bear_meat",
+  "result": {
+    "id": "wild-nature:cooked_bear_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}
