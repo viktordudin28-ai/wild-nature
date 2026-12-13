@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "wild-nature:carp_meat",
+  "result": {
+    "id": "wild-nature:cooked_carp_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "wild-nature:shark_meat",
+  "result": {
+    "id": "wild-nature:cooked_shark_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

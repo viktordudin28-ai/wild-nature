@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "wild-nature:duck_meat",
+  "result": {
+    "id": "wild-nature:cooked_duck_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

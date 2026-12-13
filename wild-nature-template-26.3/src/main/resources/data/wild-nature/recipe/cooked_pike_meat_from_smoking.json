@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "wild-nature:pike_meat",
+  "result": {
+    "id": "wild-nature:cooked_pike_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

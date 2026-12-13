@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "wild-nature:owl_meat",
+  "result": {
+    "id": "wild-nature:cooked_owl_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "wild-nature:tuna_meat",
+  "result": {
+    "id": "wild-nature:cooked_tuna_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "wild-nature:bullfinch_meat",
+  "result": {
+    "id": "wild-nature:cooked_bullfinch_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

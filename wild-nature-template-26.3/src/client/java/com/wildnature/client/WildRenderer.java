@@ -1,0 +1,37 @@
+package com.wildnature.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Mob;
+
+// Один рендер на всех: отличаются модель, текстура и размер
+public class WildRenderer<T extends Mob> extends MobRenderer<T, LivingEntityRenderState, EntityModel<LivingEntityRenderState>> {
+	private final Identifier texture;
+	private final float size;
+
+	public WildRenderer(EntityRendererProvider.Context context, EntityModel<LivingEntityRenderState> model, Identifier texture, float size) {
+		super(context, model, 0.3F * size);
+		this.texture = texture;
+		this.size = size;
+	}
+
+	@Override
+	public LivingEntityRenderState createRenderState() {
+		return new LivingEntityRenderState();
+	}
+
+	@Override
+	public Identifier getTextureLocation(LivingEntityRenderState state) {
+		return this.texture;
+	}
+
+	@Override
+	protected void scale(LivingEntityRenderState state, PoseStack poseStack) {
+		poseStack.scale(this.size, this.size, this.size);
+	}
+}

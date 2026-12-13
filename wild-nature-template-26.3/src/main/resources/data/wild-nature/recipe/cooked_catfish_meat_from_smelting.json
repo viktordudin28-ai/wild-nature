@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "wild-nature:catfish_meat",
+  "result": {
+    "id": "wild-nature:cooked_catfish_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}
