@@ -47,5 +47,7 @@
   "item.wild-nature.shark_meat": "Raw Shark Meat",
   "item.wild-nature.cooked_shark_meat": "Cooked Shark Meat",
   "item.wild-nature.shark_spawn_egg": "Shark Spawn Egg",
-  "itemGroup.wild-nature": "Wild Nature"
+  "itemGroup.wild-nature": "Wild Nature",
+  "entity.wild-nature.red_panda": "Red Panda",
+  "item.wild-nature.red_panda_spawn_egg": "Red Panda Spawn Egg"
 }

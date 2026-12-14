@@ -126,6 +126,9 @@ public class MoreLayers {
 				.texOffs(116, 38).addBox(1.5F, 6F, -3F, 1F, 1F, 3F)
 				.texOffs(124, 38).addBox(-0.5F, 6F, 0F, 1F, 1F, 2F),
 				PartPose.offsetAndRotation(3F, 17F, 0F, 0F, 0F, 0F));
+		PartDefinition p_collar = p_head.addOrReplaceChild("collar", CubeListBuilder.create()
+				.texOffs(130, 38).addBox(-7.5F, -1F, -6.5F, 15F, 2F, 12F),
+				PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
 		return LayerDefinition.create(mesh, 256, 256);
 	}
 
@@ -561,6 +564,40 @@ public class MoreLayers {
 				.texOffs(194, 22).addBox(-0.5F, -6F, 7F, 1F, 2F, 1F)
 				.texOffs(198, 22).addBox(-0.5F, 4F, 7F, 1F, 2F, 1F),
 				PartPose.offsetAndRotation(0F, 14.5F, 17F, 0F, 0F, 0F));
+		return LayerDefinition.create(mesh, 256, 256);
+	}
+
+	public static LayerDefinition red_panda() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_body = root.addOrReplaceChild("body", CubeListBuilder.create()
+				.texOffs(0, 0).addBox(-7F, -6F, -10F, 14F, 12F, 20F),
+				PartPose.offsetAndRotation(0F, 12F, 0F, 0F, 0F, 0F));
+		PartDefinition p_head = root.addOrReplaceChild("head", CubeListBuilder.create()
+				.texOffs(68, 0).addBox(-8F, -7F, -9F, 16F, 13F, 10F)
+				.texOffs(120, 0).addBox(-3F, 1F, -12F, 6F, 5F, 3F)
+				.texOffs(138, 0).addBox(-9F, -11F, -5F, 5F, 5F, 2F)
+				.texOffs(152, 0).addBox(4F, -11F, -5F, 5F, 5F, 2F),
+				PartPose.offsetAndRotation(0F, 9F, -10F, 0F, 0F, 0F));
+		PartDefinition p_tail = root.addOrReplaceChild("tail", CubeListBuilder.create()
+				.texOffs(166, 0).addBox(-4F, -4F, 0F, 8F, 8F, 12F)
+				.texOffs(206, 0).addBox(-3.5F, -3.5F, 12F, 7F, 7F, 10F),
+				PartPose.offsetAndRotation(0F, 9F, 9F, 0.3F, 0F, 0F));
+		PartDefinition p_right_front_leg = root.addOrReplaceChild("right_front_leg", CubeListBuilder.create()
+				.texOffs(0, 32).addBox(-3F, 0F, -3F, 6F, 7F, 6F),
+				PartPose.offsetAndRotation(-4.5F, 17F, -6F, 0F, 0F, 0F));
+		PartDefinition p_left_front_leg = root.addOrReplaceChild("left_front_leg", CubeListBuilder.create()
+				.texOffs(24, 32).addBox(-3F, 0F, -3F, 6F, 7F, 6F),
+				PartPose.offsetAndRotation(4.5F, 17F, -6F, 0F, 0F, 0F));
+		PartDefinition p_right_hind_leg = root.addOrReplaceChild("right_hind_leg", CubeListBuilder.create()
+				.texOffs(48, 32).addBox(-3F, 0F, -3F, 6F, 7F, 6F),
+				PartPose.offsetAndRotation(-4.5F, 17F, 6F, 0F, 0F, 0F));
+		PartDefinition p_left_hind_leg = root.addOrReplaceChild("left_hind_leg", CubeListBuilder.create()
+				.texOffs(72, 32).addBox(-3F, 0F, -3F, 6F, 7F, 6F),
+				PartPose.offsetAndRotation(4.5F, 17F, 6F, 0F, 0F, 0F));
+		PartDefinition p_collar = p_head.addOrReplaceChild("collar", CubeListBuilder.create()
+				.texOffs(96, 32).addBox(-8.5F, 4F, -1.5F, 17F, 3F, 2F),
+				PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
 		return LayerDefinition.create(mesh, 256, 256);
 	}
 }

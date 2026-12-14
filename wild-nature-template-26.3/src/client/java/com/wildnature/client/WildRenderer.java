@@ -31,6 +31,7 @@ public class WildRenderer<T extends Mob> extends MobRenderer<T, LivingEntityRend
 		super.extractRenderState(entity, state, partialTick);
 		if (state instanceof WildRenderState wild && entity instanceof TamableAnimal pet) {
 			wild.sitting = pet.isInSittingPose();
+			wild.tamed = pet.isTame();
 		}
 	}
 

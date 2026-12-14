@@ -6,6 +6,9 @@ import java.util.function.Supplier;
 import com.wildnature.ModContent;
 import com.wildnature.WildAnimals;
 import com.wildnature.WildNature;
+import com.wildnature.WildPanda;
+import com.wildnature.client.model.OwlModel;
+import com.wildnature.client.model.RedPandaModel;
 import com.wildnature.client.model.BearModel;
 import com.wildnature.client.model.BigLayers;
 import com.wildnature.client.model.EagleModel;
@@ -28,10 +31,11 @@ import net.minecraft.world.entity.Mob;
 public class WildNatureClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		add(WildPanda.RED_PANDA, "red_panda", MoreLayers::red_panda, RedPandaModel::new, 0.45F);
 		add(ModContent.BROWN_BEAR, "brown_bear", BigLayers::bear, BearModel::new, 1.15F);
 		add(WildAnimals.DUCK, "duck", MoreLayers::duck, FlyerModel::new, 0.45F);
 		add(WildAnimals.EAGLE, "eagle", BigLayers::eagle, EagleModel::new, 1.0F);
-		add(WildAnimals.OWL, "owl", MoreLayers::owl, FlyerModel::new, 0.45F);
+		add(WildAnimals.OWL, "owl", MoreLayers::owl, OwlModel::new, 0.45F);
 		add(WildAnimals.BULLFINCH, "bullfinch", MoreLayers::bullfinch, FlyerModel::new, 0.25F);
 		add(WildAnimals.PIKE, "pike", MoreLayers::pike, FishModel::new, 0.5F);
 		add(WildAnimals.CATFISH, "catfish", MoreLayers::catfish, FishModel::new, 0.6F);

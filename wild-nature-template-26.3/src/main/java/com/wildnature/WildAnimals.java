@@ -1,5 +1,6 @@
 package com.wildnature;
 
+import com.wildnature.entity.OwlEntity;
 import com.wildnature.entity.DuckEntity;
 import com.wildnature.entity.EagleEntity;
 import com.wildnature.entity.SharkEntity;
@@ -37,7 +38,7 @@ public class WildAnimals {
 
 	public static final EntityType<EagleEntity> EAGLE = entity("eagle", EagleEntity::new, MobCategory.CREATURE, 0.8F, 0.9F);
 
-	public static final EntityType<SmallBirdEntity> OWL = entity("owl", SmallBirdEntity::new, MobCategory.CREATURE, 0.6F, 0.8F);
+	public static final EntityType<OwlEntity> OWL = entity("owl", OwlEntity::new, MobCategory.CREATURE, 0.6F, 0.8F);
 
 	public static final EntityType<SmallBirdEntity> BULLFINCH = entity("bullfinch", SmallBirdEntity::new, MobCategory.CREATURE, 0.35F, 0.4F);
 
@@ -64,7 +65,7 @@ public class WildAnimals {
 		SpawnPlacements.register(EAGLE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
 		BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_MOUNTAIN), MobCategory.CREATURE, EAGLE, 6, 1, 1);
 		food("eagle", EAGLE, 3, 7);
-		FabricDefaultAttributeRegistry.register(OWL, SmallBirdEntity.createSmallBirdAttributes());
+		FabricDefaultAttributeRegistry.register(OWL, OwlEntity.createOwlAttributes());
 		SpawnPlacements.register(OWL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.FOREST), MobCategory.CREATURE, OWL, 6, 1, 2);
 		food("owl", OWL, 2, 5);

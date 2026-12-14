@@ -1,5 +1,7 @@
 package com.wildnature.client.model;
 
+import com.wildnature.client.WildRenderState;
+
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -7,6 +9,7 @@ import net.minecraft.util.Mth;
 
 public class EagleModel extends EntityModel<LivingEntityRenderState> {
 	private final ModelPart head;
+	private final ModelPart collar;
 	private final ModelPart rightWing;
 	private final ModelPart leftWing;
 	private final ModelPart rightTip;
@@ -19,6 +22,7 @@ public class EagleModel extends EntityModel<LivingEntityRenderState> {
 	public EagleModel(ModelPart root) {
 		super(root);
 		this.head = root.getChild("head");
+		this.collar = this.head.getChild("collar");
 		this.rightWing = root.getChild("right_wing");
 		this.leftWing = root.getChild("left_wing");
 		this.rightTip = this.rightWing.getChild("right_tip");
@@ -32,6 +36,7 @@ public class EagleModel extends EntityModel<LivingEntityRenderState> {
 	@Override
 	public void setupAnim(LivingEntityRenderState state) {
 		super.setupAnim(state);
+		this.collar.visible = state instanceof WildRenderState pet && pet.tamed;
 		this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
 		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
 		// в движении крылья раскрыты и машут, на месте сложены

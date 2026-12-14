@@ -23,6 +23,7 @@ public class WildNature implements ModInitializer {
 
 		ModContent.initialize();
 		WildAnimals.initialize();
+		WildPanda.initialize();
 		WildTab.initialize();
 		WildFishing.initialize();
 	}

@@ -47,5 +47,7 @@
   "item.wild-nature.shark_meat": "Сырое акулье мясо",
   "item.wild-nature.cooked_shark_meat": "Жареное акулье мясо",
   "item.wild-nature.shark_spawn_egg": "Яйцо призыва: акула",
-  "itemGroup.wild-nature": "Дикая природа"
+  "itemGroup.wild-nature": "Дикая природа",
+  "entity.wild-nature.red_panda": "Красная панда",
+  "item.wild-nature.red_panda_spawn_egg": "Яйцо призыва: красная панда"
 }
