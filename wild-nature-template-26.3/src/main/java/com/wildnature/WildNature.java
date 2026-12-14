@@ -23,6 +23,7 @@ public class WildNature implements ModInitializer {
 
 		ModContent.initialize();
 		WildAnimals.initialize();
+		WildTab.initialize();
 	}
 
 	public static Identifier id(String path) {

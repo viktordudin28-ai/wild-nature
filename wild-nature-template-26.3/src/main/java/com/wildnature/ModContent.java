@@ -6,7 +6,6 @@ import com.wildnature.entity.BrownBear;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,7 +19,6 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 
@@ -55,10 +53,8 @@ public class ModContent {
 		BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_TAIGA).or(BiomeSelectors.tag(BiomeTags.IS_FOREST)),
 				MobCategory.CREATURE, BROWN_BEAR, 8, 1, 2);
 
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> {
-			tab.accept(BEAR_MEAT);
-			tab.accept(COOKED_BEAR_MEAT);
-		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tab -> tab.accept(BROWN_BEAR_SPAWN_EGG));
+		WildTab.EGGS.add(BROWN_BEAR_SPAWN_EGG);
+		WildTab.MEAT.add(BEAR_MEAT);
+		WildTab.MEAT.add(COOKED_BEAR_MEAT);
 	}
 }

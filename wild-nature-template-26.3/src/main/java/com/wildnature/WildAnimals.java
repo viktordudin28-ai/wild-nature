@@ -8,7 +8,6 @@ import com.wildnature.entity.WildFishEntity;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.core.BlockPos;
@@ -27,7 +26,6 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.LevelAccessor;
@@ -119,11 +117,9 @@ public class WildAnimals {
 		Item fried = item("cooked_" + name + "_meat", new Item.Properties().food(new FoodProperties.Builder().nutrition(cooked).saturationModifier(0.7F).build()));
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, WildNature.id(name + "_spawn_egg"));
 		Item egg = Registry.register(BuiltInRegistries.ITEM, key, new SpawnEggItem(new Item.Properties().spawnEgg(type).setId(key)));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> {
-			tab.accept(meat);
-			tab.accept(fried);
-		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(tab -> tab.accept(egg));
+		WildTab.EGGS.add(egg);
+		WildTab.MEAT.add(meat);
+		WildTab.MEAT.add(fried);
 	}
 
 	private static Item item(String name, Item.Properties properties) {
