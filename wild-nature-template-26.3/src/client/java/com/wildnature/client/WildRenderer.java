@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 
 // Один рендер на всех: отличаются модель, текстура и размер
 public class WildRenderer<T extends Mob> extends MobRenderer<T, LivingEntityRenderState, EntityModel<LivingEntityRenderState>> {
@@ -22,7 +23,15 @@ public class WildRenderer<T extends Mob> extends MobRenderer<T, LivingEntityRend
 
 	@Override
 	public LivingEntityRenderState createRenderState() {
-		return new LivingEntityRenderState();
+		return new WildRenderState();
+	}
+
+	@Override
+	public void extractRenderState(T entity, LivingEntityRenderState state, float partialTick) {
+		super.extractRenderState(entity, state, partialTick);
+		if (state instanceof WildRenderState wild && entity instanceof TamableAnimal pet) {
+			wild.sitting = pet.isInSittingPose();
+		}
 	}
 
 	@Override

@@ -1,5 +1,7 @@
 package com.wildnature.client.model;
 
+import com.wildnature.client.WildRenderState;
+
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -7,6 +9,7 @@ import net.minecraft.util.Mth;
 
 public class BearModel extends EntityModel<LivingEntityRenderState> {
 	private final ModelPart head;
+	private final ModelPart body;
 	private final ModelPart rightFrontLeg;
 	private final ModelPart leftFrontLeg;
 	private final ModelPart rightHindLeg;
@@ -15,6 +18,7 @@ public class BearModel extends EntityModel<LivingEntityRenderState> {
 	public BearModel(ModelPart root) {
 		super(root);
 		this.head = root.getChild("head");
+		this.body = root.getChild("body");
 		this.rightFrontLeg = root.getChild("right_front_leg");
 		this.leftFrontLeg = root.getChild("left_front_leg");
 		this.rightHindLeg = root.getChild("right_hind_leg");
@@ -31,5 +35,14 @@ public class BearModel extends EntityModel<LivingEntityRenderState> {
 		this.leftHindLeg.xRot = step;
 		this.leftFrontLeg.xRot = -step;
 		this.rightHindLeg.xRot = -step;
+		if (state instanceof WildRenderState wild && wild.sitting) {
+			// сидит: задние лапы вперед, зад опущен
+			this.body.xRot = -0.4F;
+			this.body.y += 3.0F;
+			this.rightHindLeg.xRot = -1.5F;
+			this.leftHindLeg.xRot = -1.5F;
+			this.rightHindLeg.y += 5.0F;
+			this.leftHindLeg.y += 5.0F;
+		}
 	}
 }

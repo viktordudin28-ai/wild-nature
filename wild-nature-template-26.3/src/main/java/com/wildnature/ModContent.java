@@ -45,7 +45,7 @@ public class ModContent {
 	}
 
 	public static void initialize() {
-		FabricDefaultAttributeRegistry.register(BROWN_BEAR, BrownBear.createAttributes());
+		FabricDefaultAttributeRegistry.register(BROWN_BEAR, BrownBear.createBearAttributes());
 
 		// Спавн в лесах и тайге: вес 8, группами по 1-2
 		SpawnPlacements.register(BROWN_BEAR, SpawnPlacementTypes.ON_GROUND,

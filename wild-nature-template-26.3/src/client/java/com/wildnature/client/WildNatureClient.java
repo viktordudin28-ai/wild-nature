@@ -8,11 +8,11 @@ import com.wildnature.WildAnimals;
 import com.wildnature.WildNature;
 import com.wildnature.client.model.BearModel;
 import com.wildnature.client.model.BigLayers;
-import com.wildnature.client.model.BirdModel;
 import com.wildnature.client.model.EagleModel;
 import com.wildnature.client.model.SharkModel;
 import com.wildnature.client.model.FishModel;
-import com.wildnature.client.model.WildLayers;
+import com.wildnature.client.model.FlyerModel;
+import com.wildnature.client.model.MoreLayers;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -29,16 +29,16 @@ public class WildNatureClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		add(ModContent.BROWN_BEAR, "brown_bear", BigLayers::bear, BearModel::new, 1.15F);
-		add(WildAnimals.DUCK, "duck", WildLayers::duck, BirdModel::new, 0.9F);
+		add(WildAnimals.DUCK, "duck", MoreLayers::duck, FlyerModel::new, 0.45F);
 		add(WildAnimals.EAGLE, "eagle", BigLayers::eagle, EagleModel::new, 1.0F);
-		add(WildAnimals.OWL, "owl", WildLayers::owl, BirdModel::new, 0.9F);
-		add(WildAnimals.BULLFINCH, "bullfinch", WildLayers::bullfinch, BirdModel::new, 0.5F);
-		add(WildAnimals.PIKE, "pike", WildLayers::pike, FishModel::new, 1.0F);
-		add(WildAnimals.CATFISH, "catfish", WildLayers::catfish, FishModel::new, 1.2F);
-		add(WildAnimals.PERCH, "perch", WildLayers::perch, FishModel::new, 0.8F);
-		add(WildAnimals.CARP, "carp", WildLayers::carp, FishModel::new, 1.0F);
-		add(WildAnimals.STURGEON, "sturgeon", WildLayers::sturgeon, FishModel::new, 1.3F);
-		add(WildAnimals.TUNA, "tuna", WildLayers::tuna, FishModel::new, 1.4F);
+		add(WildAnimals.OWL, "owl", MoreLayers::owl, FlyerModel::new, 0.45F);
+		add(WildAnimals.BULLFINCH, "bullfinch", MoreLayers::bullfinch, FlyerModel::new, 0.25F);
+		add(WildAnimals.PIKE, "pike", MoreLayers::pike, FishModel::new, 0.5F);
+		add(WildAnimals.CATFISH, "catfish", MoreLayers::catfish, FishModel::new, 0.6F);
+		add(WildAnimals.PERCH, "perch", MoreLayers::perch, FishModel::new, 0.4F);
+		add(WildAnimals.CARP, "carp", MoreLayers::carp, FishModel::new, 0.5F);
+		add(WildAnimals.STURGEON, "sturgeon", MoreLayers::sturgeon, FishModel::new, 0.65F);
+		add(WildAnimals.TUNA, "tuna", MoreLayers::tuna, FishModel::new, 0.7F);
 		add(WildAnimals.SHARK, "shark", BigLayers::shark, SharkModel::new, 1.3F);
 	}
 
