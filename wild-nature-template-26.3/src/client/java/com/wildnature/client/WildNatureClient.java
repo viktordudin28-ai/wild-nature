@@ -6,7 +6,11 @@ import java.util.function.Supplier;
 import com.wildnature.ModContent;
 import com.wildnature.WildAnimals;
 import com.wildnature.WildNature;
+import com.wildnature.client.model.BearModel;
+import com.wildnature.client.model.BigLayers;
 import com.wildnature.client.model.BirdModel;
+import com.wildnature.client.model.EagleModel;
+import com.wildnature.client.model.SharkModel;
 import com.wildnature.client.model.FishModel;
 import com.wildnature.client.model.WildLayers;
 
@@ -24,9 +28,9 @@ import net.minecraft.world.entity.Mob;
 public class WildNatureClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		EntityRenderers.register(ModContent.BROWN_BEAR, BrownBearRenderer::new);
+		add(ModContent.BROWN_BEAR, "brown_bear", BigLayers::bear, BearModel::new, 1.15F);
 		add(WildAnimals.DUCK, "duck", WildLayers::duck, BirdModel::new, 0.9F);
-		add(WildAnimals.EAGLE, "eagle", WildLayers::eagle, BirdModel::new, 1.1F);
+		add(WildAnimals.EAGLE, "eagle", BigLayers::eagle, EagleModel::new, 1.0F);
 		add(WildAnimals.OWL, "owl", WildLayers::owl, BirdModel::new, 0.9F);
 		add(WildAnimals.BULLFINCH, "bullfinch", WildLayers::bullfinch, BirdModel::new, 0.5F);
 		add(WildAnimals.PIKE, "pike", WildLayers::pike, FishModel::new, 1.0F);
@@ -35,7 +39,7 @@ public class WildNatureClient implements ClientModInitializer {
 		add(WildAnimals.CARP, "carp", WildLayers::carp, FishModel::new, 1.0F);
 		add(WildAnimals.STURGEON, "sturgeon", WildLayers::sturgeon, FishModel::new, 1.3F);
 		add(WildAnimals.TUNA, "tuna", WildLayers::tuna, FishModel::new, 1.4F);
-		add(WildAnimals.SHARK, "shark", WildLayers::shark, FishModel::new, 1.8F);
+		add(WildAnimals.SHARK, "shark", BigLayers::shark, SharkModel::new, 1.3F);
 	}
 
 	private static <T extends Mob> void add(EntityType<T> type, String name, Supplier<LayerDefinition> mesh,

@@ -32,6 +32,7 @@ public class WildRenderer<T extends Mob> extends MobRenderer<T, LivingEntityRend
 
 	@Override
 	protected void scale(LivingEntityRenderState state, PoseStack poseStack) {
-		poseStack.scale(this.size, this.size, this.size);
+		float s = state.isBaby ? this.size * 0.5F : this.size;
+		poseStack.scale(s, s, s);
 	}
 }
