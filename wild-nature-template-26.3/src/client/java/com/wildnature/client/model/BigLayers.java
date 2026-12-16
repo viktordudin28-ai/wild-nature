@@ -38,6 +38,13 @@ public class BigLayers {
 		PartDefinition p_collar = p_head.addOrReplaceChild("collar", CubeListBuilder.create()
 				.texOffs(22, 25).addBox(-5.5F, -4.5F, -1.5F, 11F, 10F, 1F),
 				PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+		PartDefinition p_saddle = p_body.addOrReplaceChild("saddle", CubeListBuilder.create()
+				.texOffs(46, 25).addBox(-5F, -10F, -10F, 10F, 2F, 8F)
+				.texOffs(82, 25).addBox(-4.5F, -7F, -3F, 9F, 2F, 7F)
+				.texOffs(114, 25).addBox(7F, -8F, -9F, 1F, 9F, 7F)
+				.texOffs(130, 25).addBox(-8F, -8F, -9F, 1F, 9F, 7F)
+				.texOffs(146, 25).addBox(-0.5F, -10.5F, -7F, 1F, 1F, 1F),
+				PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
 		return LayerDefinition.create(mesh, 256, 256);
 	}
 

@@ -1,5 +1,9 @@
 package com.wildnature.entity;
 
+import com.wildnature.WildSounds;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+
 import com.wildnature.WildNature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -67,6 +71,21 @@ public class OwlEntity extends TamableAnimal {
 		this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return WildSounds.OWL_AMBIENT;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return WildSounds.OWL_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return WildSounds.OWL_HURT;
 	}
 
 	@Override

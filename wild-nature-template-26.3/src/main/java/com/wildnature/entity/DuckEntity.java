@@ -34,6 +34,19 @@ public class DuckEntity extends Animal {
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
 	}
 
+	private int eggTime = 6000;
+
+	// раз в 5-10 минут взрослая утка роняет яйцо
+	@Override
+	public void aiStep() {
+		super.aiStep();
+		if (!this.level().isClientSide() && this.isAlive() && !this.isBaby() && --this.eggTime <= 0) {
+			this.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(this.level(), this.getX(), this.getY() + 0.3, this.getZ(),
+					new ItemStack(com.wildnature.WildItems.DUCK_EGG)));
+			this.eggTime = 6000 + this.random.nextInt(6000);
+		}
+	}
+
 	@Override
 	public boolean isFood(ItemStack stack) {
 		return stack.is(Items.WHEAT_SEEDS);

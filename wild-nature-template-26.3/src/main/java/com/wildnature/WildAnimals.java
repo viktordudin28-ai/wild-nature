@@ -103,7 +103,7 @@ public class WildAnimals {
 		food("shark", SHARK, 4, 9);
 	}
 
-	private static <T extends Mob> EntityType<T> entity(String name, EntityType.EntityFactory<T> factory, MobCategory category, float width, float height) {
+	static <T extends Mob> EntityType<T> entity(String name, EntityType.EntityFactory<T> factory, MobCategory category, float width, float height) {
 		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, WildNature.id(name));
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.of(factory, category).sized(width, height).build(key));
 	}
@@ -113,7 +113,7 @@ public class WildAnimals {
 	}
 
 	// сырое и жареное мясо и яйцо призыва для одного животного
-	private static void food(String name, EntityType<? extends Mob> type, int raw, int cooked) {
+	static void food(String name, EntityType<? extends Mob> type, int raw, int cooked) {
 		Item meat = item(name + "_meat", new Item.Properties().food(new FoodProperties.Builder().nutrition(raw).saturationModifier(0.3F).build()));
 		Item fried = item("cooked_" + name + "_meat", new Item.Properties().food(new FoodProperties.Builder().nutrition(cooked).saturationModifier(0.7F).build()));
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, WildNature.id(name + "_spawn_egg"));

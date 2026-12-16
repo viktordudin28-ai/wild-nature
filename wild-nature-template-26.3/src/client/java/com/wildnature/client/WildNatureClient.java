@@ -6,7 +6,10 @@ import java.util.function.Supplier;
 import com.wildnature.ModContent;
 import com.wildnature.WildAnimals;
 import com.wildnature.WildNature;
+import com.wildnature.WildHerd;
 import com.wildnature.WildPanda;
+import com.wildnature.client.model.HerdLayers;
+import com.wildnature.client.model.HerdModel;
 import com.wildnature.client.model.OwlModel;
 import com.wildnature.client.model.RedPandaModel;
 import com.wildnature.client.model.BearModel;
@@ -31,6 +34,8 @@ import net.minecraft.world.entity.Mob;
 public class WildNatureClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		add(WildHerd.DEER, "deer", HerdLayers::deer, root -> new HerdModel(root, 0.85F), 0.85F);
+		add(WildHerd.MOOSE, "moose", HerdLayers::moose, root -> new HerdModel(root, 0.75F), 1.0F);
 		add(WildPanda.RED_PANDA, "red_panda", MoreLayers::red_panda, RedPandaModel::new, 0.45F);
 		add(ModContent.BROWN_BEAR, "brown_bear", BigLayers::bear, BearModel::new, 1.15F);
 		add(WildAnimals.DUCK, "duck", MoreLayers::duck, FlyerModel::new, 0.45F);

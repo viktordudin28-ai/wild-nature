@@ -1,5 +1,9 @@
 package com.wildnature.entity;
 
+import com.wildnature.WildSounds;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+
 import com.wildnature.WildNature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -74,6 +78,21 @@ public class EagleEntity extends TamableAnimal {
 				return !EagleEntity.this.isTame() && super.canUse();
 			}
 		});
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return WildSounds.EAGLE_AMBIENT;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return WildSounds.EAGLE_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return WildSounds.EAGLE_HURT;
 	}
 
 	@Override

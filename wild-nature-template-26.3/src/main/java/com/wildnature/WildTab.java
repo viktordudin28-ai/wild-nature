@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 // Своя вкладка в творческом режиме: сначала яйца, потом мясо
 public class WildTab {
 	public static final List<Item> EGGS = new ArrayList<>();
+	public static final List<Item> ITEMS = new ArrayList<>();
 	public static final List<Item> MEAT = new ArrayList<>();
 
 	public static void initialize() {
@@ -22,6 +23,7 @@ public class WildTab {
 						.icon(() -> new ItemStack(ModContent.BROWN_BEAR_SPAWN_EGG))
 						.displayItems((context, output) -> {
 							EGGS.forEach(output::accept);
+							ITEMS.forEach(output::accept);
 							MEAT.forEach(output::accept);
 						})
 						.build());

@@ -10,6 +10,7 @@ import net.minecraft.util.Mth;
 public class BearModel extends EntityModel<LivingEntityRenderState> {
 	private final ModelPart head;
 	private final ModelPart collar;
+	private final ModelPart saddle;
 	private final ModelPart body;
 	private final ModelPart rightFrontLeg;
 	private final ModelPart leftFrontLeg;
@@ -21,6 +22,7 @@ public class BearModel extends EntityModel<LivingEntityRenderState> {
 		this.head = root.getChild("head");
 		this.collar = this.head.getChild("collar");
 		this.body = root.getChild("body");
+		this.saddle = this.body.getChild("saddle");
 		this.rightFrontLeg = root.getChild("right_front_leg");
 		this.leftFrontLeg = root.getChild("left_front_leg");
 		this.rightHindLeg = root.getChild("right_hind_leg");
@@ -31,6 +33,7 @@ public class BearModel extends EntityModel<LivingEntityRenderState> {
 	public void setupAnim(LivingEntityRenderState state) {
 		super.setupAnim(state);
 		this.collar.visible = state instanceof WildRenderState pet && pet.tamed;
+		this.saddle.visible = state instanceof WildRenderState rider && rider.saddled;
 		this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
 		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
 		float step = Mth.cos(state.walkAnimationPos * 0.6F) * 1.1F * state.walkAnimationSpeed;

@@ -1,5 +1,16 @@
 package com.wildnature.entity;
 
+import com.wildnature.WildItems;
+import com.wildnature.WildSounds;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+
 import com.wildnature.WildNature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -35,6 +46,10 @@ import net.minecraft.world.level.Level;
 public class BrownBear extends TamableAnimal {
 	private static final TagKey<Item> FOOD = TagKey.create(Registries.ITEM, WildNature.id("bear_food"));
 
+	private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(BrownBear.class, EntityDataSerializers.BOOLEAN);
+	// седло хранится в тегах сущности, они сохраняются вместе с миром
+	private static final String SADDLE_TAG = "wn_saddled";
+
 	public BrownBear(EntityType<? extends TamableAnimal> type, Level level) {
 		super(type, level);
 	}
@@ -64,6 +79,75 @@ public class BrownBear extends TamableAnimal {
 				return !BrownBear.this.isTame() && !BrownBear.this.isBaby() && BrownBear.this.hasCubNearby() && super.canUse();
 			}
 		});
+	}
+
+	@Override
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(SADDLED, false);
+	}
+
+	public boolean isSaddled() {
+		return this.entityData.get(SADDLED);
+	}
+
+	private void setSaddled(boolean saddled) {
+		this.entityData.set(SADDLED, saddled);
+		if (saddled) {
+			this.addTag(SADDLE_TAG);
+		} else {
+			this.removeTag(SADDLE_TAG);
+		}
+	}
+
+	// с седлом и рыбой в руке наездник ведет медведя туда, куда смотрит
+	@Override
+	public void tick() {
+		super.tick();
+		if (this.level().isClientSide()) {
+			return;
+		}
+		boolean tagged = this.getTags().contains(SADDLE_TAG);
+		if (tagged != this.isSaddled()) {
+			this.entityData.set(SADDLED, tagged);
+		}
+		if (this.isSaddled() && this.isTame() && this.getFirstPassenger() instanceof Player rider) {
+			this.getNavigation().stop();
+			this.setYRot(rider.getYRot());
+			this.yBodyRot = rider.getYRot();
+			this.setYHeadRot(rider.getYRot());
+			if (this.isFood(rider.getMainHandItem()) || this.isFood(rider.getOffhandItem())) {
+				float yaw = rider.getYRot() * Mth.DEG_TO_RAD;
+				double speed = this.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.9;
+				this.setDeltaMovement(-Mth.sin(yaw) * speed, this.getDeltaMovement().y, Mth.cos(yaw) * speed);
+				if (this.horizontalCollision) {
+					this.getJumpControl().jump();
+				}
+			}
+		}
+	}
+
+	@Override
+	public void die(DamageSource source) {
+		if (!this.level().isClientSide() && this.isSaddled()) {
+			this.level().addFreshEntity(new ItemEntity(this.level(), this.getX(), this.getY() + 0.5, this.getZ(), new ItemStack(WildItems.BEAR_SADDLE)));
+		}
+		super.die(source);
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return WildSounds.BEAR_AMBIENT;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return WildSounds.BEAR_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return WildSounds.BEAR_DEATH;
 	}
 
 	private boolean hasCubNearby() {
@@ -97,6 +181,19 @@ public class BrownBear extends TamableAnimal {
 				return InteractionResult.SUCCESS;
 			}
 			return super.mobInteract(player, hand);
+		}
+		if (this.isOwnedBy(player) && !this.isBaby()) {
+			if (!this.isSaddled() && stack.is(WildItems.BEAR_SADDLE)) {
+				stack.consume(1, player);
+				this.setSaddled(true);
+				return InteractionResult.SUCCESS;
+			}
+			if (this.isSaddled() && !player.isShiftKeyDown() && !this.isFood(stack)) {
+				this.setOrderedToSit(false);
+				this.setInSittingPose(false);
+				player.startRiding(this);
+				return InteractionResult.SUCCESS;
+			}
 		}
 		if (this.isFood(stack) && this.getHealth() < this.getMaxHealth()) {
 			stack.consume(1, player);

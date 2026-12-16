@@ -33,6 +33,9 @@ public class WildRenderer<T extends Mob> extends MobRenderer<T, LivingEntityRend
 			wild.sitting = pet.isInSittingPose();
 			wild.tamed = pet.isTame();
 		}
+		if (state instanceof WildRenderState wild && entity instanceof com.wildnature.entity.BrownBear bear) {
+			wild.saddled = bear.isSaddled();
+		}
 	}
 
 	@Override

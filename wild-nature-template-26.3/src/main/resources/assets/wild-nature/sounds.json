@@ -1,0 +1,37 @@
+{
+  "bear_ambient": {
+    "sounds": [
+      "wild-nature:entity/bear_ambient"
+    ]
+  },
+  "bear_hurt": {
+    "sounds": [
+      "wild-nature:entity/bear_hurt"
+    ]
+  },
+  "bear_death": {
+    "sounds": [
+      "wild-nature:entity/bear_death"
+    ]
+  },
+  "eagle_ambient": {
+    "sounds": [
+      "wild-nature:entity/eagle_ambient"
+    ]
+  },
+  "eagle_hurt": {
+    "sounds": [
+      "wild-nature:entity/eagle_hurt"
+    ]
+  },
+  "owl_ambient": {
+    "sounds": [
+      "wild-nature:entity/owl_ambient"
+    ]
+  },
+  "owl_hurt": {
+    "sounds": [
+      "wild-nature:entity/owl_hurt"
+    ]
+  }
+}
