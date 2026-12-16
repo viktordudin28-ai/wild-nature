@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "id": "wild-nature:cooked_bear_meat"
+    },
+    "title": {
+      "translate": "advancement.wild-nature.eat_bear_meat.title"
+    },
+    "description": {
+      "translate": "advancement.wild-nature.eat_bear_meat.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "wild-nature:cooked_bear_meat"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "id": "wild-nature:bear_meat"
+    },
+    "title": {
+      "translate": "advancement.wild-nature.tame_bear.title"
+    },
+    "description": {
+      "translate": "advancement.wild-nature.tame_bear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "wild-nature:brown_bear"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

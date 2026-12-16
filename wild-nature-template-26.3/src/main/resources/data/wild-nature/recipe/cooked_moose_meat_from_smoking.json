@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "wild-nature:moose_meat",
+  "result": {
+    "id": "wild-nature:cooked_moose_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

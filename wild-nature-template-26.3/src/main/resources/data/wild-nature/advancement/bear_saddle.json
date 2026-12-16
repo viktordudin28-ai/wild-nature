@@ -1,0 +1,42 @@
+{
+  "parent": "wild-nature:tame_bear",
+  "display": {
+    "icon": {
+      "id": "wild-nature:bear_saddle"
+    },
+    "title": {
+      "translate": "advancement.wild-nature.bear_saddle.title"
+    },
+    "description": {
+      "translate": "advancement.wild-nature.bear_saddle.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "wild-nature:bear_saddle"
+            }
+          }
+        ],
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "wild-nature:brown_bear"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

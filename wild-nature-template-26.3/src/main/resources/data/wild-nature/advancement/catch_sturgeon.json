@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "id": "wild-nature:sturgeon_meat"
+    },
+    "title": {
+      "translate": "advancement.wild-nature.catch_sturgeon.title"
+    },
+    "description": {
+      "translate": "advancement.wild-nature.catch_sturgeon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "t": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": "wild-nature:sturgeon_meat"
+        }
+      }
+    }
+  }
+}
