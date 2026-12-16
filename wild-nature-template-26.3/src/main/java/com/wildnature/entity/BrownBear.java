@@ -107,9 +107,15 @@ public class BrownBear extends TamableAnimal {
 		if (this.level().isClientSide()) {
 			return;
 		}
-		boolean tagged = this.getTags().contains(SADDLE_TAG);
-		if (tagged != this.isSaddled()) {
-			this.entityData.set(SADDLED, tagged);
+		if (this.tickCount % 10 == 0) {
+			// removeTag сообщает, был ли тег, затем возвращаем его на место
+			boolean tagged = this.removeTag(SADDLE_TAG);
+			if (tagged) {
+				this.addTag(SADDLE_TAG);
+			}
+			if (tagged != this.isSaddled()) {
+				this.entityData.set(SADDLED, tagged);
+			}
 		}
 		if (this.isSaddled() && this.isTame() && this.getFirstPassenger() instanceof Player rider) {
 			this.getNavigation().stop();
